@@ -13,7 +13,6 @@ internal sealed class WindowAnimatorProcessor : IVideoEffectProcessor
     ID2D1Image? input;
     bool use3D;
 
-    // Без 3D віддаємо вхід як є: жодного зайвого ресемплінгу
     public ID2D1Image Output => use3D ? transformed
         : input ?? throw new InvalidOperationException("Input is not set.");
 
@@ -49,7 +48,6 @@ internal sealed class WindowAnimatorProcessor : IVideoEffectProcessor
         var length = description.ItemDuration.Frame;
         var fps = description.FPS;
 
-        // obj.w / obj.h та центр зображення
         var bounds = devices.DeviceContext.GetImageLocalBounds(input);
         float height = bounds.Bottom - bounds.Top;
         if (height <= 0)
